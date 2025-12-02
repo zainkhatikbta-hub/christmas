@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christmas Present</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+        background: #112055;
+        position: relative;
+    }
+    .snow { position: absolute; top: -10px; color: white; font-size: 1em; user-select: none; z-index: 1; animation: snowFall linear infinite; }
+    @keyframes snowFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0.5; } }
+    .present-container { text-align: center; position: relative; z-index: 10; }
+    .present-box {
+        width: 240px; height: 240px;
+        background: linear-gradient(145deg, #d10000, #ff3b3b);
+        border-radius: 22px; box-shadow: 0 12px 45px rgba(0,0,0,0.4);
+        position: relative; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; z-index: 10;
+    }
+    .present-box:hover { transform: scale(1.08) rotate(-2deg); box-shadow: 0 22px 60px rgba(0,0,0,0.55); }
+    .ribbon-horizontal, .ribbon-vertical { position: absolute; background: linear-gradient(45deg, #f9e16b, #ffe58f); box-shadow: 0 0 12px rgba(255,215,0,0.7); }
+    .ribbon-horizontal { top: 108px; left: 0; width: 100%; height: 30px; }
+    .ribbon-vertical { left: 105px; top: 0; width: 30px; height: 100%; }
+    .tree { position: absolute; bottom: 0; fill: #379157; z-index: 0; transform-origin: bottom center; }
+    svg.stars { position: absolute; width: 100vw; height: 100vh; z-index: 1; }
+    circle.star { fill: #fff; opacity: 0.8; animation: twinkle 3s ease-in-out infinite; }
+    circle.star:nth-child(2) { animation-delay: 0.5s; }
+    circle.star:nth-child(3) { animation-delay: 1s; }
+    circle.star:nth-child(4) { animation-delay: 1.5s; }
+    circle.star:nth-child(5) { animation-delay: 2s; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    audio { display: none; }
+</style>
+</head>
+<body>
+
+<svg class="stars">
+    <circle class="star" cx="50" cy="50" r="2"></circle>
+    <circle class="star" cx="150" cy="80" r="3"></circle>
+    <circle class="star" cx="300" cy="40" r="2"></circle>
+    <circle class="star" cx="500" cy="70" r="2.5"></circle>
+    <circle class="star" cx="700" cy="60" r="2"></circle>
+</svg>
+
+<div class="present-container">
+    <a href="https://bta.eu.qlikcloud.com/sense/app/70d33526-523c-42d0-9838-dbc6b33761b3/sheet/EDzrhp/state/analysis/hubUrl//analytics/favorites" target="_blank">
+        <div class="present-box">
+            <div class="ribbon-horizontal"></div>
+            <div class="ribbon-vertical"></div>
+        </div>
+    </a>
+    <audio id="bg-music" autoplay loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/12/07/audio_f6f64e3e50.mp3?filename=christmas-christmas-music-441921.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+    // Snow
+    const snowCount = 100;
+    for (let i = 0; i < snowCount; i++) {
+        let snow = document.createElement('div');
+        snow.classList.add('snow');
+        snow.innerHTML = '❄';
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
+        snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        snow.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(snow);
+    }
+
+    // Generate 50 trees
+    const treeCount = 150;
+    for(let i=0; i<treeCount; i++){
+        const tree = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        tree.setAttribute("viewBox","0 0 64 64");
+        tree.setAttribute("class","tree");
+        const scale = Math.random() * 0.5 + 0.8;
+        tree.style.width = 60 * scale + "px";
+        tree.style.height = "auto";
+        tree.style.left = Math.random() * 100 + "vw";
+        tree.style.zIndex = 0;
+
+        const polygon1 = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        polygon1.setAttribute("points","32,0 12,32 52,32"); tree.appendChild(polygon1);
+
+        const polygon2 = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        polygon2.setAttribute("points","32,12 8,44 56,44"); tree.appendChild(polygon2);
+
+        const polygon3 = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        polygon3.setAttribute("points","32,24 4,56 60,56"); tree.appendChild(polygon3);
+
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x","28"); rect.setAttribute("y","56"); rect.setAttribute("width","8"); rect.setAttribute("height","8"); rect.setAttribute("fill","#8b4513");
+        tree.appendChild(rect);
+
+        document.body.appendChild(tree);
+    }
+</script>
+
+</body>
+</html>
